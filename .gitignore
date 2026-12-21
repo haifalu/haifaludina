@@ -1,3 +1,5 @@
+node_modules
+dist
 _s_*.html
 .DS_Store
 Thumbs.db
