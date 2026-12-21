@@ -168,7 +168,7 @@ h1 .hx-ic svg,h2 .hx-ic svg{width:20px;height:20px}
     menu.addEventListener('click', e => {
       const it = e.target.closest('.pm-item'); if (!it) return;
       li.classList.remove('pm-open'); el.classList.remove('open'); document.activeElement && document.activeElement.blur();
-      if (opt.home && !/\.html$/.test(it.getAttribute('href'))) { e.preventDefault(); goProject(it.dataset.p); }
+      if (opt.home && !/\.html(\?|$)/.test(it.getAttribute('href'))) { e.preventDefault(); goProject(it.dataset.p); }
     });
     if (opt.home && /^#p-/.test(location.hash)) addEventListener('load', () => setTimeout(() => goProject(location.hash.slice(1)), 350));
   }

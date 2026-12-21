@@ -12,6 +12,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         about: resolve(import.meta.dirname, 'about.html'),
         kimee: resolve(import.meta.dirname, 'kimee.html'),
+        project: resolve(import.meta.dirname, 'project.html'),
       },
     },
   },

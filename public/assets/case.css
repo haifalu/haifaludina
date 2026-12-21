@@ -1,0 +1,50 @@
+/* Shared look for the case-study pages (project.html, kimee.html).
+   Simple and formal: no tape, shells, tilt or gradients, few icons.
+   Sea feel comes from the colour bands (white, sea tint, deep sea) joined by a soft wave edge. */
+:root{--s0:#ffffff;--s1:#eaf3fa;--s2:#0f2442;--card0:#f4f8fc;--card1:#ffffff;--wave-h:24px}
+[data-theme="dark"]{--s0:#0b1428;--s1:#101d38;--s2:#050c1b;--card0:#111e3a;--card1:#15233f}
+body{background:var(--s0)}
+
+/* decoration off */
+.tape,.deco,.ill,.k-hero::before,.k-hero::after,.mk::before{display:none!important}
+.sc,.sc:hover{transform:none!important;--rest:0deg!important}
+[data-reveal="card"],[data-reveal="right"]{rotate:none!important}
+.cast img,.cast:hover img{transform:none}
+.end{overflow:visible}
+.end-card .koala{animation:none}
+
+/* colour bands */
+.band{position:relative;background:var(--band);--card:var(--card0);transition:background-color .6s}
+.b0{--band:var(--s0);--card:var(--card0)}
+.b1{--band:var(--s1);--card:var(--card1)}
+.b2{--band:var(--s2);--card:rgba(255,255,255,.05);--ink:#e8eefb;--muted:#a6b5d2;--line:rgba(255,255,255,.13);--blue:#8fb7ff;--chip:rgba(255,255,255,.07);color:var(--ink)}
+.band:not(.k-hero)::before{content:"";position:absolute;left:0;right:0;top:calc(1px - var(--wave-h));height:var(--wave-h);background:var(--band);pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V13C120 4 240 0 360 5s240 16 360 15 240-14 360-16 240 5 360 10v7z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V13C120 4 240 0 360 5s240 16 360 15 240-14 360-16 240 5 360 10v7z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.band:nth-of-type(even)::before{transform:scaleX(-1)}
+.section.band{padding-bottom:var(--sec)}
+.k-hero.band{padding-bottom:clamp(48px,6vw,72px)}
+
+/* flat cards */
+.fact,.role,.shot-in,.win,.box,.meta,.end-card,.next,.k-shot,.back,.cast,.badge,.lb figure{
+  background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.fact,.role,.win,.next,.shot-in{transition:border-color .4s,translate .5s var(--ease)}
+.fact:hover,.role:hover,.win:hover,.next:hover,.shot-in:hover{border-color:var(--blue)!important}
+.k-shot{padding:8px;border-radius:24px}
+.k-shot .frame{border-radius:16px}
+.badge{display:none!important}
+
+/* cards shrink with the screen */
+@media (max-width:760px){
+  .shot,.shot.w{width:clamp(220px,72vw,320px)!important}
+  .phone .shot{width:clamp(150px,46vw,210px)!important}
+  .web .shot{width:clamp(220px,78vw,340px)!important}
+  .shot-b{padding:10px 12px 12px}
+  .shot-h h3{font-size:.95rem}
+  .out{font-size:.8rem}
+  .fact,.role,.win{padding:14px}
+}
+@media (max-width:420px){
+  .phone .shot{width:44vw!important}
+  .shot,.shot.w,.web .shot{width:76vw!important}
+}
